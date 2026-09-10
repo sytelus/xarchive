@@ -68,3 +68,33 @@ test('bundle discovery does not fetch arbitrary hosts or forward session credent
   assert.equal(calls.some(c => c.url.includes('evil.example')), false);
   assert.equal(calls.find(c => c.url.includes('abs.twimg.com')).credentials, 'omit');
 });
+
+test('captured request settings survive without reusing the captured page or folder', async t => {
+  session(t);
+  const requests = [];
+  globalThis.fetch = async url => { requests.push(new URL(url)); return new Response('{}'); };
+  const creds = {
+    variables_Bookmarks: JSON.stringify({ count: 20, cursor: 'old-page', includePromotedContent: false }),
+    variables_BookmarkFolderTimeline: JSON.stringify({ count: 20, cursor: 'old-folder-page', bookmark_collection_id: 'old-folder', customFlag: true }),
+    fieldToggles_Bookmarks: '{"withArticlePlainText":true}',
+  };
+  await graphqlRequest('q', 'Bookmarks', { count: 100 }, creds);
+  await graphqlRequest('q', 'Bookmarks', { count: 100, cursor: 'next-page' }, creds);
+  await graphqlRequest('f', 'BookmarkFolderTimeline', { count: 50, bookmark_collection_id: 'selected-folder' }, creds);
+  assert.deepEqual(JSON.parse(requests[0].searchParams.get('variables')), { includePromotedContent: false, count: 100 });
+  assert.equal(JSON.parse(requests[1].searchParams.get('variables')).cursor, 'next-page');
+  assert.deepEqual(JSON.parse(requests[2].searchParams.get('variables')), { customFlag: true, count: 50, bookmark_collection_id: 'selected-folder' });
+  assert.deepEqual(JSON.parse(requests[0].searchParams.get('fieldToggles')), { withArticlePlainText: true });
+  assert.equal(requests[2].searchParams.has('fieldToggles'), false);
+});
+
+test('malformed captured settings fall back to collector variables', async t => {
+  session(t);
+  let request;
+  globalThis.fetch = async url => { request = new URL(url); return new Response('{}'); };
+  for (const value of ['broken', 'null', '[]', 'false']) {
+    await graphqlRequest('q', 'Bookmarks', { count: 100 }, { variables_Bookmarks: value, fieldToggles_Bookmarks: value });
+    assert.deepEqual(JSON.parse(request.searchParams.get('variables')), { count: 100 });
+    assert.equal(request.searchParams.has('fieldToggles'), false);
+  }
+});

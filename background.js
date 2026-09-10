@@ -45,10 +45,12 @@ chrome.webRequest.onSendHeaders.addListener(
       headerMap[`queryCapturedAt_${operation}`] = Date.now();
     }
 
-    // Capture feature flags from query string for later replay.
-    const featuresParam = url.searchParams.get('features');
-    if (featuresParam && match) {
-      headerMap[`features_${match[2]}`] = featuresParam;
+    // Keep request settings together with the operation ID. An absent setting
+    // clears the previous capture instead of replaying a stale schema.
+    if (match) {
+      for (const name of ['features', 'variables', 'fieldToggles']) {
+        headerMap[`${name}_${match[2]}`] = url.searchParams.get(name);
+      }
     }
 
     if (Object.keys(headerMap).length === 0) return;

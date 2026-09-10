@@ -29,7 +29,7 @@ The extension fixture and viewer share storage on the test origin. The installed
 | Symptom | Next action and expected outcome |
 |---|---|
 | No account detected | Sign in on `x.com`. Identity comes from its current cookie; a stale stored handle cannot authorize a scan. |
-| HTTP 400, 404 or 422 | Click **Refresh X connection**, then retry. It discovers current request IDs/settings without changing the archive. If rejection persists, report the status and operation; the private API may need a parser/request update. |
+| HTTP 400, 404 or 422 | Open `https://x.com/i/history` and select **Bookmarks**, then click **Refresh X connection** and retry. Discovery tries History first and the legacy bookmarks route second; it captures operation-specific variables and field toggles as well as query IDs and feature flags. It discovers current request IDs/settings without changing the archive. If rejection persists, report the status and operation; the private API may need a parser/request update. |
 | HTTP 401/403 | Refresh your X session, visit bookmarks and refresh the connection. Saved content remains intact. |
 | Repeated rate limits | Stop and try later. Collection backs off and eventually reports incomplete coverage. No pacing can guarantee acceptance by X. |
 | Folder checks incomplete | Visit a folder on X, refresh the connection and run Full refresh. Unchecked assignments remain saved. |
