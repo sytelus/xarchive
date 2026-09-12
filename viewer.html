@@ -484,6 +484,11 @@ body {
 .metric.bookmarks:hover svg { fill: var(--accent); }
 .metric.views:hover svg { fill: var(--text-secondary); }
 
+/* Original post link */
+.tweet-original { margin: 12px 0 0 48px; font-size: 13px; }
+.tweet-original a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.tweet-original a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
 /* Folder tags */
 .tweet-folders {
   display: flex;
@@ -640,7 +645,7 @@ kbd {
 @media (max-width: 768px) {
   .sidebar { display: none; }
   .sidebar.open { display: flex; position: fixed; z-index: 50; background: var(--bg); height: 100vh; }
-  .tweet-text, .tweet-media, .tweet-card, .quoted-tweet, .tweet-metrics, .tweet-folders, .reply-indicator, .tweet-poll { margin-left: 0; }
+  .tweet-text, .tweet-media, .tweet-card, .quoted-tweet, .tweet-metrics, .tweet-folders, .tweet-original, .reply-indicator, .tweet-poll { margin-left: 0; }
 }
 
 /* Back to top */
@@ -1294,6 +1299,8 @@ function createTweetElement(b, bIdx, vIdx) {
     }
     html += `</div>`;
   }
+
+  html += `<div class="tweet-original"><a href="${tweetUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open original post on X (opens in a new tab)">Open on X <span aria-hidden="true">↗</span></a></div>`;
 
   div.innerHTML = html;
   div.querySelector('.avatar img')?.addEventListener('error', e => { e.target.parentElement.textContent = initial; }, { once: true });
