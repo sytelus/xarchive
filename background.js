@@ -61,9 +61,9 @@ chrome.webRequest.onSendHeaders.addListener(
   ['requestHeaders', 'extraHeaders']
 );
 
-/** Open the options page when the extension icon is clicked. */
+/** Open the full-page bookmark library when the extension icon is clicked. */
 chrome.action.onClicked.addListener(() => {
-  chrome.runtime.openOptionsPage();
+  chrome.tabs.create({ url: chrome.runtime.getURL('library.html') });
 });
 
 /**

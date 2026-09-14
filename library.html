@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>xarchive · 书签库</title>
+    <link rel="stylesheet" href="library.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="library.html"
+        >𝕏 <b>xarchive</b><span>LIBRARY</span></a
+      >
+      <div class="local">● 本地书签知识库</div>
+      <label class="caption" for="account">当前资料库</label
+      ><select id="account"></select>
+      <h3>收藏</h3>
+      <nav id="folders"></nav>
+      <div class="sidebar-bottom">
+        <button id="import">＋ 导入 JSON</button
+        ><button id="refresh">↻ 重新读取存档</button
+        ><a href="options.html">⇄ 同步与备份</a>
+        <p>书签保存在此浏览器中<br />无需订阅 · 无需上传</p>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">YOUR PERSONAL ARCHIVE</div>
+          <h1>书签库 <span id="total">0</span></h1>
+        </div>
+        <button id="export">导出搜索结果 ↗</button>
+      </header>
+      <div class="searchbox">
+        <span>⌕</span
+        ><input
+          id="search"
+          type="search"
+          placeholder='搜索推文、作者、链接… 支持 "完整短语" 和 -排除词'
+          aria-label="搜索书签"
+        /><kbd>/</kbd>
+      </div>
+      <div class="filters">
+        <div class="view-switch">
+          <button id="tableView" aria-pressed="true">☷ 列表</button
+          ><button id="gridView" aria-pressed="false">▦ 卡片</button>
+        </div>
+        <select id="media" aria-label="媒体类型">
+          <option value="">全部媒体</option>
+          <option value="photo">图片</option>
+          <option value="video">视频 / GIF</option>
+          <option value="text">纯文字</option></select
+        ><select id="status" aria-label="可用状态">
+          <option value="">全部状态</option>
+          <option value="available">可查看</option>
+          <option value="unavailable">不可用</option></select
+        ><select id="sort" aria-label="排序">
+          <option value="new">最新发布</option>
+          <option value="old">最早发布</option>
+          <option value="likes">最多点赞</option></select
+        ><button id="clear">重置筛选</button>
+      </div>
+      <p id="notice" role="status"></p>
+      <div class="workspace">
+        <section class="results">
+          <div id="list"></div>
+          <footer>
+            <span id="count"></span>
+            <div>
+              <button id="prev">← 上一页</button><span id="page"></span
+              ><button id="next">下一页 →</button>
+            </div>
+          </footer>
+        </section>
+        <aside id="detail" aria-label="推文详情">
+          <div class="empty">
+            <span>↗</span>
+            <h2>让收藏重新有用</h2>
+            <p>选择一条书签，在这里阅读完整内容</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <input id="file" type="file" accept=".json,application/json" hidden />
+    <script src="lib/archive.js"></script>
+    <script type="module" src="library.js"></script>
+  </body>
+</html>

@@ -49,6 +49,19 @@
 
 > **How long?** Main pages request up to 100 bookmarks with 2.5–3.75 seconds between pages. Folder pages, network time, and retries add to this. The progress panel shows collected counts and elapsed time; the total is not known in advance.
 
+## Full-page bookmark library
+
+Click the extension toolbar icon to open `library.html`, a full-tab library that reads the extension's existing cumulative archives directly. The original collection/export page remains available through **同步与备份** (Sync and backup), with a link back to the library.
+
+- Table and card layouts with a separate full-text, quote, image, and video preview pane.
+- Case-insensitive search across text, authors, quoted text, folders, and URLs; quoted phrases and `-excluded` terms are supported. Press `/` to focus search.
+- Folder, media-type, and availability filters; chronological and like-count sorting; 50 results per page.
+- Switch between saved accounts or refresh the local archive after a scan.
+- Open an xarchive JSON file as a read-only preview without replacing the saved archive. Imported previews are not persisted across reloads.
+- Download the filtered results as a JSON snapshot explicitly marked as partial coverage.
+
+The initial library UI is in Simplified Chinese. No new extension permissions, hosted services, or build step are required. Remote media loads from the URLs already present in the archive; unavailable media cannot be recovered. The existing standalone viewer remains available.
+
 ## Updating the extension
 
 ```bash
